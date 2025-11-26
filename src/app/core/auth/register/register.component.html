@@ -1,0 +1,39 @@
+<section class="bg-gray-200 rounded-lg border border-gray-200 p-4 shadow-md md:w-1/2 mx-auto my-14">
+    <h1 class="text-center font-medium underline text-3xl mb-4">Register Now</h1>
+
+    <form [formGroup]="registerForm" (ngSubmit)="submitForm()">
+
+        <app-input [control]="registerForm.get('name')" [typeInput]="'text'" [idInput]="'name'"
+            [labelInput]="'Name'"></app-input>
+
+        <app-input [control]="registerForm.get('email')" [typeInput]="'email'" [idInput]="'email'"
+            [labelInput]="'Email'"></app-input>
+
+        <app-input [control]="registerForm.get('password')" [idInput]="'password'" [labelInput]="'Password'">
+
+            Custom field should match the pattern: <br>
+            - Minimum eight characters. <br> - At least one uppercase letter. <br>
+            - At least one lowercase letter. <br> - At least one special character. <br> 
+            - At least one number.
+
+        </app-input>
+
+        <app-input [control]="registerForm.get('rePassword')" [idInput]="'rePassword'"
+            [labelInput]="'Re-Password'"></app-input>
+
+        <app-input [control]="registerForm.get('phone')" [typeInput]="'tel'" [idInput]="'phone'" [labelInput]="'Phone'">
+
+            Only Egypt phone numbers are accepted
+
+        </app-input>
+
+        <button class="btn mt-4" type="submit">Register
+            @if (isLoading) {
+            <span> <i class="fas fa-spinner fa-spin"></i> </span>
+            }
+        </button>
+        @if (msgError) {
+        <p class="text-center text-red-900 my-4 p-4 bg-red-200">{{msgError}}</p>
+        }
+    </form>
+</section>

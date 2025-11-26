@@ -1,0 +1,19 @@
+<section class="border bg-gray-100 border-gray-500 py-16">
+    <div class="container mx-auto">
+        <h2 class="text-5xl text-green-700 underline">Categories: </h2>
+
+        <div class="parent mt-10 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            @for (category of categoriesList; track category._id) {
+            <div class="card cursor-pointer">
+                <img [src]="category.image" class="w-full h-52 rounded mb-4" alt="">
+                <!-- <h3 class="text-xl text-green-700">Brand: {{brand.name}}</h3> -->
+                <div class=" bottom-4">
+                    <span class="text-green-700">Category: </span>
+                    <span class="text-xl font-semibold text-green-900">{{category.name}}</span>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+
+</section>

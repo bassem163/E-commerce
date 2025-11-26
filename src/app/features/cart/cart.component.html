@@ -1,0 +1,52 @@
+<section class="bg-gray-200 px-4 py-4">
+    <div class=" container mx-auto">
+        <div class="flex items-center space-x-5 mb-6 ms-6">
+            <h1 class="text-2xl font-semibold underline">Cart : </h1>
+            <span class="text-orange-700 font-medium">{{cartDetails.products.length}} items</span>
+        </div>
+
+        <div class=" items-start grid sm:grid-cols-12 gap-10">
+
+            <div class="col-span-8">
+                @for (item of cartDetails.products; track item.product._id) {
+                <div class="bg-white rounded-lg shadow-md p-4 border grid sm:grid-cols-12">
+                    <div class="col-span-1">
+                        <img [src]="item.product.imageCover" class="w-full" [alt]="item.product.title">
+                    </div>
+
+                    <div class="col-span-11 flex justify-between items-center px-4 ms-6">
+                        <div>
+                            <h3>{{item.product.title}}</h3>
+                            <div class="flex items-center space-x-5 mt-3">
+                                <div class="bg-gray-200 border rounded-lg flex items-center space-x-6 px-2 py-2">
+                                    <button (click)="updateCount(item.product._id, item.count - 1)" class="cursor-pointer"><i class="fas fa-minus"></i></button>
+                                    <span>{{item.count}}</span>
+                                    <button (click)="updateCount(item.product._id, item.count + 1)" class="cursor-pointer"><i class="fas fa-plus"></i></button>
+                                </div>
+
+                                <button (click)="removeItem(item.product._id)" class="cursor-pointer"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+
+                        <span>{{item.price * item.count}} EGP</span>
+                    </div>
+                </div>
+                <hr class="my-3">
+                }
+
+            </div>
+
+            <div class="col-span-4 bg-white p-4 rounded-lg shadow-md border">
+                <h2 class="text-2xl font-semibold underline">Order Summary :</h2>
+
+                <div class="my-8 flex justify-between items-center px-4">
+                    <h3 class="font-medium">Price</h3>
+                    <h4 class="font-medium">{{cartDetails.totalCartPrice}}</h4>
+                </div>
+
+                <button [routerLink]="['/checkout' , cartDetails._id]" class="btn">ProceedTo Checkout</button>
+            </div>
+        </div>
+    </div>
+
+</section>
